@@ -4,9 +4,6 @@
 
 {
   lib,
-  cmake,
-  openssl,
-  pkg-config,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage {
@@ -20,9 +17,6 @@ rustPlatform.buildRustPackage {
     # Allow dependencies to be fetched from git and avoid having to set the outputHashes manually
     allowBuiltinFetchGit = true;
   };
-
-  nativeBuildInputs = [pkg-config cmake];
-  buildInputs = [openssl];
 
   meta = with lib; {
     description = "Dynamic multi-backend OpenSSH agent for secure on-demand key management, written in Rust";
