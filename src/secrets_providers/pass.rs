@@ -10,23 +10,23 @@ use std::string;
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum PassError {
     #[error("Error parsing the output from `pass`")]
-    MalformedPassOutputError(#[from] string::FromUtf8Error),
+    MalformedOutput(#[from] string::FromUtf8Error),
     #[error("Error encountered executing the `pass` executable")]
-    PassExecError(#[from] io::Error),
+    Exec(#[from] io::Error),
     #[error("Generic error with `pass`")]
-    GenericPassError,
+    Generic,
 }
 
 pub(crate) struct PassSecretsProvider;
 pub(crate) type PassResult<T, E = PassError> = anyhow::Result<T, E>;
 
 impl PassSecretsProvider {
-    pub(crate) fn find(&self, query: &String) -> PassResult<String> {
+    pub(crate) fn find(&self, query: &str) -> PassResult<String> {
         let paths = self
             .get_paths()?
             .iter()
             .map(|p| p.to_string_lossy().into_owned())
-            .filter(|p| p.contains(&query[..]))
+            .filter(|p| p.contains(query))
             .collect();
 
         Ok(paths)
@@ -37,13 +37,13 @@ impl PassSecretsProvider {
             .arg("show")
             .arg(key)
             .output()
-            .map_err(PassError::PassExecError)?;
+            .map_err(PassError::Exec)?;
 
         let res = String::from_utf8(output.stdout)
-            .map_err(PassError::MalformedPassOutputError)?;
+            .map_err(PassError::MalformedOutput)?;
 
         match res.as_str() {
-            "" => Err(PassError::GenericPassError),
+            "" => Err(PassError::Generic),
             _ => Ok(res),
         }
     }
@@ -52,12 +52,12 @@ impl PassSecretsProvider {
         let output = Command::new("pass")
             .arg("ls")
             .output()
-            .map_err(PassError::PassExecError)?;
+            .map_err(PassError::Exec)?;
 
         let lines: Vec<String> = String::from_utf8(output.stdout)
-            .map_err(PassError::MalformedPassOutputError)?
+            .map_err(PassError::MalformedOutput)?
             .lines()
-            .map(|c| String::from(c))
+            .map(String::from)
             .collect();
 
         self.tree_to_paths(Vec::from(&lines[1..]))
