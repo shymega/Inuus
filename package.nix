@@ -10,7 +10,8 @@
   rustPlatform,
 }:
 rustPlatform.buildRustPackage {
-  name = "inuus";
+  pname = "inuus";
+  version = (lib.importTOML ./Cargo.toml).package.version;
 
   src = lib.cleanSource ./.;
 
