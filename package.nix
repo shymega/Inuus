@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage {
   meta = with lib; {
     description = "Dynamic multi-backend OpenSSH agent for secure on-demand key management, written in Rust";
     homepage = "https://github.com/shymega/Inuus";
-    license = licenses.mit;
+    license = licenses.gpl3Plus;
     mainProgram = "inud";
   };
 }
