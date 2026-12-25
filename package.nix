@@ -4,7 +4,9 @@
 
 {
   lib,
-  pkgs,
+  cmake,
+  openssl,
+  pkg-config,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage {
@@ -18,8 +20,8 @@ rustPlatform.buildRustPackage {
     allowBuiltinFetchGit = true;
   };
 
-  nativeBuildInputs = with pkgs; [pkg-config cmake openssl.dev];
-  buildInputs = with pkgs; [openssl.dev];
+  nativeBuildInputs = [pkg-config cmake];
+  buildInputs = [openssl];
 
   meta = with lib; {
     description = "";
