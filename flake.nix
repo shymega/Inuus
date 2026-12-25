@@ -18,7 +18,7 @@
     (system: let
       pkgs = nixpkgs.legacyPackages.${system};
     in {
-      packages.inuus = pkgs.callPackage ./inuus.nix {};
+      packages.inuus = pkgs.callPackage ./package.nix {};
       packages.default = self.packages.${system}.inuus;
 
       devShells.default = self.packages.${system}.default.overrideAttrs (super: {
