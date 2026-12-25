@@ -1,7 +1,8 @@
 <!--
+SPDX-FileCopyrightText: The Contributor Covenant Authors
 SPDX-FileCopyrightText: 2022-2026 The Inuus Developers
 
-SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-License-Identifier: CC-BY-4.0
 -->
 
 # Contributor Covenant Code of Conduct
