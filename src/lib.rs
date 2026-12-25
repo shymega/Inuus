@@ -4,7 +4,6 @@
 
 //! This is the main library for the `sshwarden` project.
 #![deny(
-    warnings,
     missing_copy_implementations,
     missing_debug_implementations,
     missing_docs,
