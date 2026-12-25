@@ -19,9 +19,9 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in {
       packages.inuus = pkgs.callPackage ./package.nix {};
-      packages.default = self.packages.${system}.inuus;
+      packages.default = self.packages.${pkgs.stdenv.hostPlatform.system}.inuus;
 
-      devShells.default = self.packages.${system}.default.overrideAttrs (super: {
+      devShells.default = self.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (super: {
         nativeBuildInputs = with pkgs;
           super.nativeBuildInputs
           ++ [
@@ -34,7 +34,7 @@
     })
     // {
       overlays.default = final: prev: {
-        inherit (self.packages.${final.system}) inuus;
+        inherit (self.packages.${final.stdenv.hostPlatform.system}) inuus;
       };
     };
 }
